@@ -7,7 +7,30 @@ automatically from those vouchers.
 
 Built with **Java 21 + JavaFX 21** and an embedded **SQLite** database — no server, no setup.
 
-## Run
+## Windows .exe (Windows 10 / 11)
+
+Pre-built artifacts are in `dist\` (a full JDK/JavaFX runtime is bundled — nothing else needs to be installed):
+
+| File | What it is |
+| --- | --- |
+| `dist\HisabX-1.0.0.exe` | Installer: per-user install to `%LOCALAPPDATA%\HisabX`, Start Menu + Desktop shortcuts, uninstaller in Windows Settings → Apps |
+| `dist\HisabX\HisabX.exe` | Portable app folder — double-click to run, no installation |
+| `dist\HisabX-1.0.0-portable.zip` | Zipped portable folder for copying to another PC / USB drive |
+
+Rebuild after code changes:
+
+```bat
+powershell -ExecutionPolicy Bypass -File packaging\build-windows.ps1
+```
+
+The script runs the tests and Maven build, generates the icon (if missing), builds the portable
+app image and zip with `jpackage`, downloads WiX Toolset 3.11 into `target\wix` if needed and
+builds the installer `.exe`. Add `-SkipTests` or `-PortableOnly` to skip the tests or the installer.
+
+The installed/portable app stores its data in `%USERPROFILE%\.hisabx\hisabx.db`, the same as when
+run from Maven.
+
+## Run from source
 
 Requirements: JDK 21 (the project ships with the Maven wrapper, so Maven itself is not needed).
 
